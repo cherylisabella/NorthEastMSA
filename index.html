@@ -1,13 +1,25 @@
 <!DOCTYPE html>
+<!--
+  ============================================================================
+  North East AI Growth Zone – "story" questionnaire (six screens)
+  ============================================================================
+  THIS FILE = the skeleton of the page (headings, buttons, boxes).
+    - The questions, explainers and settings live in script.js
+    - Colours, fonts and layout live in styles.css
+
+  Places that may be edited are marked:  EDIT HERE
+  Do NOT delete anything that has an  id="..."  (script.js needs those).
+  ============================================================================
+-->
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>Have your say on AI in the North East</title>
-  <meta name="description" content="A short, anonymous questionnaire about everyday AI and the North East AI Growth Zone. Takes about 3 to 5 minutes.">
+  <meta name="description" content="A short, anonymous questionnaire about everyday AI and the North East AI Growth Zone. About 5 minutes.">
   <meta name="theme-color" content="#231f20">
-
+  <!-- Privacy: don't tell other websites which page people came from. -->
   <meta name="referrer" content="no-referrer">
 
   <link rel="stylesheet" href="styles.css">
@@ -17,26 +29,26 @@
   <a class="skip-link" href="#main">Skip to the main content</a>
 
   <header class="site-header">
-    <div id="test-banner" class="test-banner" role="status" hidden>
-      <strong>Preview mode.</strong> The Google Form isn’t connected yet, so answers
-      are <strong>not</strong> being saved. This message disappears automatically once you
-      add your form details to <code>script.js</code>.
-    </div>
+    <!-- Setup helper. Shown only while the site is in preview mode, or when you add ?setup to the address. -->
+    <div id="test-banner" class="test-banner" role="status" hidden></div>
+
     <div class="site-header__inner">
       <a class="brand" href="./" aria-label="North East AI Growth Zone questionnaire – start page">
+        <!--
+          EDIT HERE (logo): save the official logo you have permission to use as logo.svg
+          next to this file. If it isn't there this image stays hidden and the text name shows.
+        -->
         <img id="brand-logo" class="brand__logo" src="logo.svg" alt="North East Mayoral Strategic Authority" hidden>
         <span class="brand__text">AI Growth Zone <span class="brand__text-light">· Have your say</span></span>
       </a>
     </div>
   </header>
 
+  <!-- THE STORY PROGRESS BAR: six named screens. Built by script.js. -->
   <div id="progress-wrap" class="progress-wrap" role="region" aria-label="Your progress" hidden>
     <div class="progress-wrap__inner">
-      <p id="progress-label" class="progress__label">Question 1 of 8</p>
-      <div id="progress-bar" class="progress__track" role="progressbar" aria-label="Questionnaire progress"
-           aria-valuemin="0" aria-valuemax="8" aria-valuenow="0">
-        <div id="progress-fill" class="progress__fill"></div>
-      </div>
+      <p id="progress-label" class="progress__label"></p>
+      <ol id="story" class="story"></ol>
     </div>
   </div>
 
@@ -45,13 +57,16 @@
 
     <noscript>
       <div class="notice notice--error">
-        This questionnaire needs JavaScript to work. Please turn JavaScript on in your browser
-        and reload the page.
+        This questionnaire needs JavaScript to work. Please turn JavaScript on in your browser and reload the page.
       </div>
     </noscript>
 
+    <!-- ===================================================================
+         START SCREEN
+         =================================================================== -->
     <section id="screen-intro" class="screen" aria-labelledby="intro-title">
       <div class="hero">
+        <!-- Decorative north-east pointing arrow (a simple shape, NOT the official logo arrow). -->
         <svg class="hero__arrow" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
           <path d="M50 30H170V150H134V92L62 164L36 138L108 66H50Z" fill="currentColor"/>
         </svg>
@@ -59,14 +74,18 @@
         <div class="hero__content">
           <p class="hero__eyebrow">North East AI Growth Zone</p>
           <h2 id="intro-title" class="hero__title" tabindex="-1">What do you think about AI in the North East?</h2>
-          <!-- EDIT HERE: the introduction paragraph -->
+          <!-- EDIT HERE: introduction wording (current wording + the explainers sentence) -->
           <p class="hero__lead">
             We’d like to hear your views on everyday AI and the North East AI Growth Zone.
             You don’t need to know anything about AI to take part. There are no right or wrong answers.
           </p>
+          <p class="hero__lead hero__lead--small">
+            As you go, you’ll find short explainers. Open any that interest you, or skip them.
+            They’re there to help, not to test you.
+          </p>
 
           <ul class="chips" aria-label="About this questionnaire">
-            <li class="chip">About 3 to 5 minutes</li>
+            <li class="chip" id="chip-time">About 5 minutes</li>
             <li class="chip">Anonymous</li>
             <li class="chip">Skip anything you like</li>
           </ul>
@@ -78,7 +97,31 @@
         </div>
       </div>
 
-      <div class="info-grid">
+      <div class="info-list">
+        <details class="info-card">
+          <summary>How will my answers be used?</summary>
+          <!-- The first lines about results are written by script.js from the RESULTS settings. -->
+          <ul class="plain-list" id="results-notes"></ul>
+          <ul class="plain-list">
+            <li>It’s anonymous. We don’t ask for your name, email address or any contact details.</li>
+            <li>Please don’t put personal details (yours or anyone else’s) in the boxes where you type.</li>
+            <li>Nothing is sent until you reach the end and choose <strong>Send my answers</strong>. You can close the page at any time.</li>
+            <li>Answers are collected using Google Forms.</li>
+          </ul>
+          <!-- EDIT HERE: change this link to the privacy notice that applies to your project. -->
+          <p><a href="https://www.northeast-ca.gov.uk/privacy-policy" target="_blank" rel="noopener noreferrer">Read the privacy policy (opens in a new tab)</a></p>
+        </details>
+
+        <details class="info-card">
+          <summary>What is this questionnaire for?</summary>
+          <!-- EDIT HERE: an honest statement of what the questionnaire sets out to do -->
+          <p>
+            It does three things: it shares a little about what’s planned for the North East,
+            it asks what you think, and it invites you to help shape what happens next.
+            Some questions may get you thinking about things you hadn’t considered before. That’s part of the point.
+          </p>
+        </details>
+
         <details class="info-card">
           <summary>What do we mean by “AI”?</summary>
           <!-- EDIT HERE: plain-English explanation of AI -->
@@ -89,25 +132,12 @@
             song you might like, that’s AI at work.
           </p>
         </details>
-
-        <details class="info-card">
-          <summary>How will my answers be used?</summary>
-          <!--
-            EDIT HERE: check every sentence below is true for the project, and add who is
-            running it, how long answers are kept and a contact address.
-          -->
-          <ul class="plain-list">
-            <li>It’s anonymous. We don’t ask for your name, email address or any contact details.</li>
-            <li>Please don’t put personal details (yours or anyone else’s) in the boxes where you type.</li>
-            <li>Nothing is sent until you reach the end and choose <strong>Send my answers</strong>. You can close the page at any time.</li>
-            <li>Answers are collected using Google Forms.</li>
-          </ul>
-          <!-- EDIT HERE: change this link to the privacy notice that applies to the project. -->
-          <p><a href="https://www.northeast-ca.gov.uk/privacy-policy" target="_blank" rel="noopener noreferrer">Read the privacy policy (opens in a new tab)</a></p>
-        </details>
       </div>
     </section>
 
+    <!-- ===================================================================
+         THE QUESTIONS (built by script.js into #step-host)
+         =================================================================== -->
     <form id="questionnaire" class="screen" novalidate hidden autocomplete="off">
       <div id="step-host" class="card" data-accent="blue"></div>
 
@@ -128,19 +158,29 @@
       </div>
     </form>
 
+    <!-- ===================================================================
+         THANK-YOU SCREEN: closes the loop (built by script.js)
+         =================================================================== -->
     <section id="screen-done" class="screen" aria-labelledby="done-title" hidden>
       <div class="card card--done" data-accent="green">
         <div class="done__tick" aria-hidden="true">
           <svg viewBox="0 0 24 24" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
-        <h2 id="done-title" class="step__title" tabindex="-1">Thank you!</h2>
+        <h2 id="done-title" class="step__title" tabindex="-1">Thank you.</h2>
         <p id="done-message" class="step__hint"></p>
+
+        <!-- Optional: one explainer linked to a question they ticked on Screen 5 -->
+        <div id="might-like" class="done-card" hidden></div>
+
+        <!-- Only filled in while in preview mode, to help you check your set-up. -->
         <details id="debug-box" class="debug-box" hidden>
           <summary>Preview mode: what would have been sent</summary>
           <pre id="debug-output"></pre>
         </details>
+
         <div class="done__actions">
           <button type="button" id="restart-button" class="button button--ghost">Start a new response</button>
+          <!-- EDIT HERE: change or remove this link if it isn't right for your project. -->
           <a class="button button--primary" href="https://www.northeast-ca.gov.uk/" target="_blank" rel="noopener noreferrer">Visit the North East MSA website</a>
         </div>
       </div>
@@ -150,6 +190,7 @@
 
   <footer class="site-footer">
     <div class="site-footer__inner">
+      <!-- EDIT HERE: add project/organisation name and a contact email address. -->
       <p>Your answers are anonymous. Please don’t include personal details.</p>
       <p><a href="https://www.northeast-ca.gov.uk/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy policy</a>
          · <a href="https://www.northeast-ca.gov.uk/accessibility-statement" target="_blank" rel="noopener noreferrer">Accessibility</a></p>

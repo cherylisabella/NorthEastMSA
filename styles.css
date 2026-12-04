@@ -1,27 +1,41 @@
+/* 1. BRAND COLOURS AND SETTINGS -------------------------------------------
+   A "variable" like --red lets us change a colour in ONE place.             */
 :root {
+  /* Primary palette (the brand's "hero" colours) */
   --black:  #231f20;
   --red:    #e4003b;
+
+  /* Secondary palette. Brand rule: never put two secondary colours together,
+     so each question screen uses just ONE of these as its accent. */
   --green:  #005837;
   --orange: #F25C29;
   --teal:   #33A38C;
   --purple: #8F3E8D;
   --blue:   #00478A;
+  /* (The brand's pink is deliberately not used: white text on it is below
+     the recommended contrast level.) */
 
+  /* Brand "white" is a very light grey. */
   --page-bg:  #f8f8f8;
   --card-bg:  #ffffff;
 
+  /* Text colours (checked for strong contrast on white and on the page background) */
   --text:       #231f20;
   --text-soft:  #5e5a5b;
 
-  --border:        #d9d6d7;   
-  --border-strong: #767172;   
+  /* Lines and borders */
+  --border:        #d9d6d7;   /* soft card outline */
+  --border-strong: #767172;   /* radio/checkbox outline – 4.8:1 contrast on white */
 
+  /* Accent used on the current question screen. Changed by [data-accent] below. */
   --accent:      var(--blue);
-  --accent-ink:  #ffffff;   
-  --accent-tint: #d9e3ed;   
+  --accent-ink:  #ffffff;   /* text colour that is readable ON the accent colour */
+  --accent-tint: #d9e3ed;   /* the accent at 15% strength (brand-approved tint) */
 
+  /* Keyboard focus ring */
   --focus: #00478A;
 
+  /* Shape and spacing */
   --radius-lg: 24px;
   --radius-md: 16px;
   --radius-sm: 12px;
@@ -30,12 +44,21 @@
   --font: "Hanken Grotesk", Aptos, Arial, Helvetica, sans-serif;
 }
 
+/* Each question screen picks one accent colour. White text is only used on the
+   colours where it's easy to read; orange and teal use the brand black instead. */
 [data-accent="blue"]   { --accent: var(--blue);   --accent-ink: #fff;           --accent-tint: #d9e3ed; }
 [data-accent="green"]  { --accent: var(--green);  --accent-ink: #fff;           --accent-tint: #d9e6e1; }
 [data-accent="purple"] { --accent: var(--purple); --accent-ink: #fff;           --accent-tint: #eee2ee; }
 [data-accent="teal"]   { --accent: var(--teal);   --accent-ink: var(--black);   --accent-tint: #e0f1ee; }
 [data-accent="orange"] { --accent: var(--orange); --accent-ink: var(--black);   --accent-tint: #fde7df; }
+[data-accent="red"]    { --accent: var(--red);    --accent-ink: #fff;           --accent-tint: #fbd9e2; }
 
+
+/* 2. FONT -------------------------------------------------------------------
+   Hanken Grotesk is the brand typeface. The font file is stored IN this
+   website (fonts folder), so visitors' browsers never contact Google Fonts.
+   If the file is missing, the page falls back to Aptos or Arial, which the
+   brand guidelines list as acceptable alternatives.                          */
 @font-face {
   font-family: "Hanken Grotesk";
   src: local("Hanken Grotesk"),
@@ -46,6 +69,7 @@
 }
 
 
+/* 3. BASE STYLES ----------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
@@ -56,7 +80,7 @@ html {
 body {
   margin: 0;
   font-family: var(--font);
-  font-size: 1.125rem;          /* 18px */
+  font-size: 1.125rem;          /* 18px – comfortable to read */
   line-height: 1.55;
   color: var(--text);
   background: var(--page-bg);
@@ -76,6 +100,7 @@ code { font-size: .95em; background: rgba(0,0,0,.08); padding: .1em .35em; borde
 [hidden] { display: none !important; }
 
 
+/* 4. ACCESSIBILITY HELPERS ------------------------------------------------- */
 
 /* Visible keyboard focus everywhere */
 :focus-visible {
@@ -113,6 +138,7 @@ h1:focus, h2:focus { outline: none; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 
+/* 5. HEADER, PROGRESS BAR, FOOTER ------------------------------------------ */
 .test-banner {
   background: #fff3cd;
   color: #3d2f00;
@@ -121,6 +147,13 @@ h1:focus, h2:focus { outline: none; }
   font-size: .95rem;
   text-align: center;
 }
+
+.test-banner { text-align: left; }
+.test-banner p { margin: 0 0 6px; }
+.test-banner__details { max-width: 880px; margin: 0 auto; }
+.test-banner__details summary { cursor: pointer; font-weight: 700; }
+.test-banner__list { margin: 8px auto 0; padding-left: 1.3em; font-size: .9rem; }
+.test-banner__list li { margin-bottom: 4px; }
 
 .site-header {
   background: #fff;
@@ -142,7 +175,7 @@ h1:focus, h2:focus { outline: none; }
 .brand__text { font-weight: 800; font-size: 1.05rem; letter-spacing: -.01em; }
 .brand__text-light { font-weight: 500; color: var(--text-soft); }
 
-/* Sticky progress bar */
+/* Sticky progress: six named screens that tell the story */
 .progress-wrap {
   position: sticky;
   top: 0;
@@ -150,30 +183,43 @@ h1:focus, h2:focus { outline: none; }
   background: var(--page-bg);   /* solid, so scrolled text never shows through */
   border-bottom: 1px solid var(--border);
 }
-.progress-wrap__inner {
-  max-width: 880px;
-  margin: 0 auto;
-  padding: 12px 20px 14px;
-}
+.progress-wrap__inner { max-width: 880px; margin: 0 auto; padding: 10px 20px 12px; }
 .progress__label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
   margin: 0 0 8px;
   font-size: .95rem;
-  font-weight: 700;
-  color: var(--text);
 }
-.progress__track {
-  height: 10px;
-  background: #e3e1e1;
-  border-radius: 999px;
-  overflow: hidden;
+.progress__q { font-size: .85rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+.story { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 0; padding: 0; }
+.story__item { min-width: 0; }
+.story__seg {
+  display: block; width: 100%;
+  padding: 6px 0 2px;
+  font: inherit; color: var(--text-soft);
+  background: none; border: 0; border-radius: 6px;
+  text-align: left; cursor: pointer;
 }
-.progress__fill {
-  height: 100%;
-  width: 0;
-  background: var(--red);
-  border-radius: 999px;
+.story__seg:disabled { cursor: default; }
+.story__seg:not(:disabled):not(.is-current):hover .story__bar { background: #cfcccd; }
+.story__bar { display: block; height: 10px; background: #e3e1e1; border-radius: 999px; overflow: hidden; }
+.story__fill {
+  display: block; height: 100%; width: var(--fill, 0%);
+  background: var(--red); border-radius: 999px;
   transition: width .4s ease;
 }
+.story__seg { --fill: 0%; }
+.story__seg .story__fill { width: var(--fill); }
+.story__name {
+  display: none;
+  margin-top: 6px;
+  font-size: .78rem; font-weight: 600; line-height: 1.2;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.story__seg.is-current .story__name { color: var(--text); font-weight: 800; }
+.story__seg.is-done .story__name { color: var(--text); }
 
 .page {
   flex: 1 0 auto;
@@ -195,6 +241,7 @@ h1:focus, h2:focus { outline: none; }
 .site-footer :focus-visible { outline-color: #fff; }
 
 
+/* 6. LANDING PAGE ---------------------------------------------------------- */
 .hero {
   position: relative;
   overflow: hidden;
@@ -235,6 +282,7 @@ h1:focus, h2:focus { outline: none; }
   margin-bottom: 18px;
 }
 .hero__lead { font-size: 1.2rem; max-width: 34rem; color: #f1efef; }
+.hero__lead--small { font-size: 1.05rem; margin-top: -.4em; color: #d9d6d7; }
 .hero :focus-visible { outline-color: #fff; }
 
 .chips {
@@ -253,7 +301,7 @@ h1:focus, h2:focus { outline: none; }
   font-weight: 600;
 }
 
-.info-grid { display: grid; gap: 14px; margin-top: 18px; }
+.info-list { display: grid; gap: 12px; margin-top: 18px; }
 .info-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
@@ -271,6 +319,7 @@ h1:focus, h2:focus { outline: none; }
 .plain-list li { margin-bottom: .5em; }
 
 
+/* 7. QUESTION CARD, HEADINGS, OPTION CARDS --------------------------------- */
 .card {
   background: var(--card-bg);
   border-radius: var(--radius-lg);
@@ -279,6 +328,7 @@ h1:focus, h2:focus { outline: none; }
   padding: 28px 20px 24px;
 }
 
+/* A gentle fade-up whenever a new question appears. */
 .step { animation: step-in .28s ease-out both; }
 @keyframes step-in {
   from { opacity: 0; transform: translateY(10px); }
@@ -301,6 +351,8 @@ h1:focus, h2:focus { outline: none; }
 .options { display: grid; gap: 12px; }
 .option-wrap { display: block; }
 
+/* Each option is a big rounded card. The real checkbox/radio sits invisibly on
+   top of it, so the whole card is clickable AND keyboard/screen-reader friendly. */
 .option {
   position: relative;
   display: block;
@@ -384,6 +436,7 @@ h1:focus, h2:focus { outline: none; }
 .other-field__label { display: block; font-weight: 600; font-size: 1rem; margin-bottom: 6px; }
 
 
+/* 8. THE 0–10 SCALE --------------------------------------------------------- */
 .scale-group { display: grid; gap: 14px; }
 .scale {
   display: grid;
@@ -509,6 +562,7 @@ h1:focus, h2:focus { outline: none; }
 }
 
 
+/* 10. THANK-YOU SCREEN ------------------------------------------------------ */
 .card--done { text-align: center; padding-top: 36px; padding-bottom: 32px; }
 .done__tick {
   width: 84px; height: 84px;
@@ -541,13 +595,164 @@ h1:focus, h2:focus { outline: none; }
 .debug-box pre { white-space: pre-wrap; word-break: break-word; font-size: .85rem; margin: 8px 0 12px; }
 
 
+/* 11. STORY, EXPLAINERS, COMPARISON, PLAN (new) ------------------------------ */
+
+/* Small story lines above each screen's question */
+.step__kicker {
+  margin: 0 0 6px;
+  font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--text);
+}
+.step__kicker::before {
+  content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px;
+  background: var(--accent); border-radius: 50%;
+}
+.step__bridge { margin: 0 0 14px; font-size: 1.05rem; font-style: italic; color: var(--text-soft); }
+
+/* Layout helpers */
+.slot:empty { display: none; }
+.slot { margin-top: 20px; }
+.limit-note { min-height: 1.4em; margin: 0 0 8px; font-weight: 700; font-size: .95rem; color: var(--text); }
+.limit-note:empty { display: none; }
+.option--locked { opacity: .5; }
+.option--locked, .option--locked input { cursor: not-allowed; }
+.option--locked:hover .option__box { border-color: var(--border); }
+
+/* Small buttons and "link" style buttons */
+.button--small { min-height: 44px; padding: 8px 20px; font-size: 1rem; }
+.link-button {
+  display: inline-block; margin: 4px 0 0; padding: 10px 0;
+  font: inherit; font-weight: 800; color: var(--blue);
+  background: none; border: 0; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.link-button:hover { color: var(--black); }
+.link-button::after { content: "▾"; display: inline-block; margin-left: .35em; text-decoration: none; }
+.link-button[aria-expanded="true"]::after { content: "▴"; }
+
+/* Draft tag (shown until content is approved) */
+.tag-draft {
+  display: inline-block; margin-left: 6px; padding: 1px 8px;
+  font-size: .75rem; font-weight: 800; letter-spacing: .02em;
+  color: #5a3d00; background: #fff3cd; border: 1px solid #c18a00; border-radius: 999px;
+  vertical-align: middle;
+}
+
+/* Explainer card: tinted, clearly different from a question */
+.explainer {
+  padding: 16px 18px 8px;
+  background: var(--accent-tint);
+  box-shadow: inset 6px 0 0 var(--accent);
+  padding-left: 24px;
+  border-radius: var(--radius-md);
+  animation: step-in .28s ease-out both;
+}
+.explainer__label { margin: 0 0 6px; font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.explainer__line { margin: 0 0 2px; font-weight: 600; }
+.explainer__panel { padding: 4px 0 8px; }
+.explainer__panel p { margin: 0 0 .8em; }
+.explainer .chip-row { margin: 8px 0 10px; }
+
+/* Balanced "works / struggles" boxes */
+.balance { display: grid; gap: 10px; margin-top: 6px; }
+.balance__item { padding: 12px 14px; background: #fff; border: 2px solid var(--border); border-radius: var(--radius-sm); }
+.balance__item h3 { margin: 0 0 4px; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; }
+.balance__item p { margin: 0; }
+.balance__item--yes { box-shadow: inset 6px 0 0 var(--green); padding-left: 20px; }
+.balance__item--no  { box-shadow: inset 6px 0 0 var(--border-strong); padding-left: 20px; }
+
+/* "What we know so far" under a ticked question */
+.know-slot:empty { display: none; }
+.know-slot { margin: 2px 0 6px 12px; padding-left: 14px; border-left: 4px solid var(--accent); }
+.know__panel { margin: 6px 0 10px; padding: 12px 14px; background: var(--accent-tint); border-radius: var(--radius-sm); font-size: 1rem; }
+.know__panel p { margin: 0 0 .6em; }
+.know__heading { font-weight: 800; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; }
+.know__source { font-size: .9rem; color: var(--text-soft); margin-bottom: 0 !important; }
+
+/* Example chips (writing prompts, industry picker) */
+.chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 12px; }
+.chip-row__label { font-size: .95rem; font-weight: 700; color: var(--text-soft); }
+.chip-row__list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.chip-button {
+  min-height: 44px; padding: 8px 16px;
+  font: inherit; font-size: .95rem; font-weight: 700; color: var(--black);
+  background: #fff; border: 2px solid var(--border-strong); border-radius: 999px; cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.chip-button:hover { border-color: var(--accent); background: var(--accent-tint); }
+
+/* Video (loads only when clicked) */
+.video { margin: 6px 0 10px; }
+.video__frame { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radius-sm); background: #000; }
+
+/* "Here's what's planned" */
+.plan__tags { margin: 0 0 6px; min-height: 0; }
+.plan__tags:empty { display: none; }
+.plan__lead { font-size: 1.2rem; font-weight: 700; margin-bottom: 14px; }
+.plan-box { padding: 16px 18px; border-radius: var(--radius-md); margin-bottom: 14px; }
+.plan-box p { margin: 0; }
+.plan-box__title { font-size: 1rem; letter-spacing: .03em; text-transform: uppercase; margin-bottom: 6px; }
+.plan-box--decided { background: var(--accent-tint); border: 2px solid var(--accent); }
+.plan-box--open { background: #fff; border: 2px dashed var(--border-strong); }
+.plan__spend { margin: 6px 0 10px; font-weight: 600; }
+.plan-strands { list-style: none; display: grid; gap: 10px; padding: 0; margin: 0 0 14px; }
+.plan-strand { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; background: #fff; border: 2px solid var(--border); border-radius: var(--radius-md); }
+.plan-strand__icon { flex: none; display: grid; place-items: center; width: 48px; height: 48px; font-size: 1.6rem; background: var(--accent-tint); border-radius: 12px; }
+.plan-strand__title { margin: 0 0 2px; font-size: 1.05rem; }
+.plan-strand__text { margin: 0; }
+.plan-strand__link { margin: 6px 0 0; font-size: .95rem; font-weight: 700; color: var(--text-soft); }
+.plan__sources { font-size: .9rem; color: var(--text-soft); margin: 0; }
+
+/* Live comparison */
+.compare { padding: 16px 18px; background: #fff; border: 2px solid var(--border); border-radius: var(--radius-md); animation: step-in .28s ease-out both; }
+.compare__title { font-size: 1.05rem; margin-bottom: 4px; }
+.compare__meta { margin: 0 0 12px; font-size: .95rem; color: var(--text-soft); }
+.compare__sample { color: #5a3d00; }
+.compare__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.compare__row { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; }
+.compare__label { grid-column: 1 / -1; font-weight: 600; font-size: .98rem; line-height: 1.3; }
+.compare__bar { height: 12px; background: #e3e1e1; border-radius: 999px; overflow: hidden; }
+.compare__bar span { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width .5s ease; }
+.compare__pct { min-width: 3.2em; text-align: right; font-weight: 800; }
+.compare__row--mine .compare__label { font-weight: 800; }
+.chip-you {
+  display: inline-block; margin-left: 8px; padding: 0 8px;
+  font-size: .72rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--accent-ink); background: var(--accent); border-radius: 999px; vertical-align: middle;
+}
+.hist { list-style: none; display: grid; grid-template-columns: repeat(11, 1fr); gap: 4px; align-items: end; height: 190px; margin: 6px 0 10px; padding: 0; }
+.hist__col { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; min-width: 0; }
+.hist__bar { width: 100%; background: #c9c6c7; border-radius: 6px 6px 0 0; }
+.hist__col--mine .hist__bar { background: var(--accent); }
+.hist__pct { font-size: .7rem; font-weight: 700; color: var(--text-soft); margin-bottom: 2px; }
+.hist__num { font-size: .85rem; font-weight: 800; margin-top: 4px; }
+.hist__col .chip-you { position: absolute; bottom: -26px; margin: 0; }
+.hist { padding-bottom: 26px; }
+
+/* Thank-you extras */
+.done__next { display: block; margin-top: 10px; font-weight: 700; color: var(--text); }
+.done-card { text-align: left; margin: 20px auto 0; max-width: 36rem; padding: 18px 20px; background: #fff; border: 2px solid var(--border); border-radius: var(--radius-md); }
+.done-card[hidden] { display: none; }
+.done-card__title { font-size: 1.15rem; margin-bottom: 6px; }
+.done-card__text { margin: 0 0 10px; color: var(--text-soft); font-size: 1rem; }
+.done-card .know__panel { margin-top: 8px; }
+
+
+
+/* 12. LARGER SCREENS --------------------------------------------------------- */
+@media (min-width: 720px) {
+  .story__name { display: block; }
+  .story { gap: 10px; }
+  .balance { grid-template-columns: 1fr 1fr; }
+  .compare__row { grid-template-columns: minmax(12rem, 1.2fr) 2fr auto; }
+  .compare__label { grid-column: auto; }
+}
 @media (min-width: 640px) {
   .page { padding: 40px 24px 64px; }
   .hero { padding: 56px 52px 64px; }
   .hero__arrow { width: 320px; right: -40px; bottom: -60px; }
   .card { padding: 40px 44px 36px; }
   .scale { grid-template-columns: repeat(11, 1fr); gap: 10px; }
-  .info-grid { grid-template-columns: 1fr 1fr; align-items: start; }
   .options--two-col { grid-template-columns: 1fr 1fr; }
 }
 
@@ -560,6 +765,7 @@ h1:focus, h2:focus { outline: none; }
 }
 
 
+/* 13. REDUCED MOTION AND HIGH-CONTRAST SUPPORT ------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .01ms !important;
@@ -569,10 +775,12 @@ h1:focus, h2:focus { outline: none; }
   }
 }
 
+/* Windows "High contrast" mode: make sure selected states are still visible. */
 @media (forced-colors: active) {
   .option input:checked + .option__box,
   .scale__item input:checked + .scale__num {
     outline: 3px solid Highlight;
   }
   .option__mark svg { forced-color-adjust: none; }
+  .story__fill, .compare__bar span { forced-color-adjust: none; background: Highlight; }
 }
